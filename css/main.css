@@ -1,0 +1,61 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font:"Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;
+  --bg:radial-gradient(circle at 22% 18%,#111b3a 0%,#070b18 55%,#05070d 100%);
+  --accent:#6ea8ff;--accent2:#c084ff;
+  --text:#eef3ff;--muted:rgba(238,243,255,.62);
+  --glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.15);
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+[data-theme=light]{
+  --bg:radial-gradient(circle at 18% 15%,#dbeafe 0%,#e9e4ff 48%,#eef4ff 100%);
+  --accent:#3b6fff;--accent2:#8b5cf6;
+  --text:#101828;--muted:rgba(16,24,40,.64);
+  --glass:rgba(255,255,255,.72);--glass-b:rgba(255,255,255,.92);
+  --shadow:0 16px 42px rgba(45,68,128,.16);
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
+  font-family:var(--font);-webkit-font-smoothing:antialiased;
+  user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none;
+  transition:background .35s var(--ease),color .25s var(--ease)}
+body.no-webgl{background:radial-gradient(circle at 30% 20%,#3a1c71,#0b1030 60%,#05070d)}
+button{font-family:inherit}
+
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none}
+.layer{position:fixed;inset:0}
+#desktop{z-index:10;pointer-events:none}
+#lock{z-index:30}
+#boot{z-index:50}
+.hidden{display:none!important}
+
+.glass{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:24px;
+  -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:var(--shadow);
+}
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:100;transition:opacity .2s}
+
+/* ---------- BOOT ---------- */
+#boot{background:radial-gradient(ellipse at center,#0b1230 0%,#05070d 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#eef3ff}
+.boot-logo{width:120px;height:120px;filter:drop-shadow(0 0 24px rgba(110,168,255,.55))}
+.boot-logo .hex{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s var(--ease) forwards}
+.boot-logo .core{opacity:0;animation:fadein 1s .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.boot-name{font-weight:200;letter-spacing:.55em;padding-left:.55em;font-size:1.6rem}
+.boot-name span{font-weight:700;background:linear-gradient(90deg,#6ea8ff,#c084ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.boot-power{width:68px;height:68px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.05);color:#cfe0ff;cursor:pointer;display:grid;place-items:center;
+  animation:pulse 2.4s infinite;transition:transform .2s}
+.boot-power:hover{transform:scale(1.08)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(110,168,255,.45)}100%{box-shadow:0 0 0 26px rgba(110,168,255,0)}}
+.boot-hint{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(238,243,255,.45)}
+.boot-progress{display:none;flex-direction:column;align-items:center;gap:10px;width:min(240px,60vw)}
+#boot.running .boot-progress{display:flex}
+#boot.running .boot-power,#boot.running .boot-hint{display:none}
+.boot-bar{width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6ea8ff,#c084ff)}
+.boot-msg,.boot-pct{font-size:.72rem;letter-spacing:.08em;color:rgba(238,243,255,.55)}

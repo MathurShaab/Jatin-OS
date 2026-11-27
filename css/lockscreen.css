@@ -1,0 +1,31 @@
+#lock{
+  display:flex;align-items:stretch;justify-content:center;
+  background:radial-gradient(circle at 50% 18%,rgba(110,168,255,.16),rgba(5,7,13,.62) 70%);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  color:#eef3ff;cursor:pointer;
+}
+.lock-content{
+  width:min(540px,100%);height:100%;padding:clamp(28px,6vh,64px) 24px clamp(20px,4vh,36px);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+}
+.lock-top{display:flex;flex-direction:column;align-items:center;gap:6px}
+#lock-time{
+  font-size:clamp(3.2rem,11vw,5.4rem);font-weight:200;letter-spacing:-.03em;line-height:1;
+  text-shadow:0 8px 32px rgba(0,0,0,.35);
+}
+#lock-date{font-size:clamp(.95rem,2.4vw,1.15rem);color:var(--muted);letter-spacing:.03em}
+.lock-weather{
+  display:inline-flex;align-items:center;gap:14px;padding:12px 20px;border-radius:999px;
+  font-size:.9rem;
+}
+.lw-icon{font-size:1.5rem;line-height:1}
+.lw-temp{font-size:1.25rem;font-weight:600}
+.lw-meta{color:var(--muted);font-size:.82rem;text-align:left}
+.lock-bottom{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted)}
+.lock-chevron{font-size:1.2rem;animation:chev 1.8s var(--ease) infinite}
+.lock-bottom p{font-size:.78rem;letter-spacing:.08em}
+.lock-bar{width:128px;height:4px;border-radius:999px;background:rgba(255,255,255,.35);margin-top:4px}
+@keyframes chev{
+  0%,100%{transform:translateY(4px);opacity:.5}
+  50%{transform:translateY(-4px);opacity:1}
+}
